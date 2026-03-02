@@ -1,0 +1,46 @@
+<div class="chat-shell">
+  <header class="chat-header">
+    <h2>{{ title }}</h2>
+    <div class="header-actions">
+      <button type="button" (click)="showHistory = !showHistory">History</button>
+      <button type="button" (click)="saveCurrentChat()">Save</button>
+      <button type="button" (click)="clearChat()">Clear</button>
+      <button type="button" (click)="exportChat()" [disabled]="messages.length < 2">Export</button>
+    </div>
+  </header>
+
+  <section class="history-panel" *ngIf="showHistory">
+    <h3>Saved chats</h3>
+    <p *ngIf="savedChats.length === 0">No saved chats yet.</p>
+    <div class="history-item" *ngFor="let chat of savedChats; trackBy: trackByChatId">
+      <button type="button" (click)="loadChat(chat)">
+        {{ chat.title }}
+        <small>{{ chat.messageCount }} messages</small>
+      </button>
+      <button type="button" (click)="deleteSavedChat(chat.id)">Delete</button>
+    </div>
+  </section>
+
+  <section class="messages">
+    <article class="message" *ngFor="let message of messages" [class.user]="message.role === 'user'" [class.system]="message.role === 'system'">
+      <p>{{ message.content }}</p>
+    </article>
+
+    <article class="message assistant" *ngIf="loading">
+      <p>AI is thinking...</p>
+    </article>
+  </section>
+
+  <form class="composer" (ngSubmit)="sendMessage()">
+    <textarea
+      name="draft"
+      [(ngModel)]="draft"
+      rows="2"
+      placeholder="Type your message"
+      [disabled]="loading"
+    ></textarea>
+    <button type="submit" [disabled]="loading || !draft.trim()">Send</button>
+  </form>
+
+  <p class="error" *ngIf="error">{{ error }}</p>
+</div>
