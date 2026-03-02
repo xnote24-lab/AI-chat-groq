@@ -85,3 +85,12 @@ MIT
 ## Author
 
 Amit Sawant
+## Angular Library Conversion
+
+An Angular library-ready version of this project is included in:
+
+- `angular-library/projects/ai-chat-lib/src`
+
+A copy/paste guide for Visual Studio is available at:
+
+- `angular-library/README.md`
